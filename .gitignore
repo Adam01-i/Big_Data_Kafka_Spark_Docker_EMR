@@ -1,0 +1,18 @@
+# Données volumineuses et sorties d'exécution (non versionnées)
+data/olist/*
+data/raw/*
+data/processed/*
+data/scoring/*
+checkpoints/*
+results/metrics/*
+results/predictions/*
+!**/.gitkeep
+# Secrets : ne jamais committer
+.env
+*.pem
+*.key
+.aws/
+credentials*
+__pycache__/
+.ipynb_checkpoints/
+*.pyc

@@ -1,0 +1,67 @@
+{
+  "run_id": "dryrun_20261207T205733Z",
+  "started_utc": "2026-12-07T20:57:40.566781+00:00",
+  "finished_utc": "2026-12-07T21:00:33.386344+00:00",
+  "duration_total_s": 172.8,
+  "timing": {
+    "read_and_checks_s": 47.4,
+    "features_s": 37.4,
+    "fit_s": 21.4,
+    "evaluation_s": 29.4,
+    "scoring_and_save_s": 13.3
+  },
+  "environment": {
+    "spark": "3.5.8",
+    "python": "3.11.18",
+    "master": "spark://spark-master:7077",
+    "application_id": "app-20261207205748-0011",
+    "executors": 4,
+    "task_hosts": [
+      "spark-worker-1",
+      "spark-worker-2"
+    ],
+    "default_parallelism": 4,
+    "driver_host": "jupyter"
+  },
+  "data_checks": {
+    "counts": {
+      "train": 67529,
+      "validation": 14470,
+      "test": 14471,
+      "scoring": 1721
+    },
+    "expected_counts": {
+      "train": 67529,
+      "validation": 14470,
+      "test": 14471,
+      "scoring": 1721
+    },
+    "periods": {
+      "train": {
+        "first": "2016-09-15T12:16:38Z",
+        "last": "2018-04-15T20:12:35Z"
+      },
+      "validation": {
+        "first": "2018-04-15T20:17:11Z",
+        "last": "2018-06-21T08:29:29Z"
+      },
+      "test": {
+        "first": "2018-06-21T08:41:07Z",
+        "last": "2018-08-29T15:00:37Z"
+      }
+    },
+    "chronological": true,
+    "order_id_in_several_datasets": 0,
+    "scoring_rows_with_label": 0,
+    "problems": []
+  },
+  "model_reload_check": {
+    "checked": true,
+    "max_abs_probability_diff": 0.0
+  },
+  "outputs": {
+    "model": "/results/lotC_dryrun/model/run_id=dryrun_20261207T205733Z",
+    "metrics": "/results/lotC_dryrun/metrics/run_id=dryrun_20261207T205733Z",
+    "predictions": "/results/lotC_dryrun/predictions/run_id=dryrun_20261207T205733Z"
+  }
+}

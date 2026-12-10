@@ -1,0 +1,9 @@
+v1
+{"path":"file:///data/raw/orders_valid/source=historical/part-00000-9a3a4756-54c2-4c8b-b027-97525df532ef.c000.snappy.parquet","size":212566,"isDir":false,"modificationTime":1796612429495,"blockReplication":1,"blockSize":33554432,"action":"add"}
+{"path":"file:///data/raw/orders_valid/source=historical/part-00001-9b5233c8-f15b-47bb-8166-2852ebfa0099.c000.snappy.parquet","size":213576,"isDir":false,"modificationTime":1796612429460,"blockReplication":1,"blockSize":33554432,"action":"add"}
+{"path":"file:///data/raw/orders_valid/source=historical/part-00002-34d6d7eb-fe7f-445f-a7ca-91f9e9d936fc.c000.snappy.parquet","size":219829,"isDir":false,"modificationTime":1796612429905,"blockReplication":1,"blockSize":33554432,"action":"add"}
+{"path":"file:///data/raw/orders_valid/source=historical/part-00003-35a3c717-73b2-4816-8cce-3b5c5b5496ea.c000.snappy.parquet","size":217535,"isDir":false,"modificationTime":1796612430405,"blockReplication":1,"blockSize":33554432,"action":"add"}
+{"path":"file:///data/raw/orders_valid/source=historical/part-00004-e1819beb-07cf-4337-b0bc-956fa6e537f4.c000.snappy.parquet","size":220400,"isDir":false,"modificationTime":1796612429845,"blockReplication":1,"blockSize":33554432,"action":"add"}
+{"path":"file:///data/raw/orders_valid/source=historical/part-00005-f682cbc2-a121-4bf9-b6cf-653e30e576df.c000.snappy.parquet","size":224402,"isDir":false,"modificationTime":1796612430931,"blockReplication":1,"blockSize":33554432,"action":"add"}
+{"path":"file:///data/raw/orders_valid/source=historical/part-00006-f1ab6345-ec2d-42a4-9eba-58ef117d2a96.c000.snappy.parquet","size":222862,"isDir":false,"modificationTime":1796612430262,"blockReplication":1,"blockSize":33554432,"action":"add"}
+{"path":"file:///data/raw/orders_valid/source=historical/part-00007-1755cf37-b9b8-496e-bcb2-3d9399bc0a71.c000.snappy.parquet","size":231049,"isDir":false,"modificationTime":1796612431468,"blockReplication":1,"blockSize":33554432,"action":"add"}

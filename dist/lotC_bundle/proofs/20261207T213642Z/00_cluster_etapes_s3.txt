@@ -1,0 +1,61 @@
+### Cluster
+{
+    "Id": "j-0251317IW4K1Y7P419N",
+    "Name": "olist-lotC-20261207-2128",
+    "State": "WAITING",
+    "Release": "emr-7.14.0",
+    "Apps": [
+        [
+            "Spark",
+            "3.5.8"
+        ]
+    ],
+    "Created": "2026-12-07T21:28:21.382000+00:00",
+    "Ready": "2026-12-07T21:34:09.719000+00:00",
+    "Ended": null
+}
+### Groupes d'instances
+### Étapes
+-------------------------------------------------------------------------------------------------------------------------------------------------
+|                                                                   ListSteps                                                                   |
++-----------------------------------+-------------------------+-------------------------------+------------------------------------+------------+
+|                End                |           Id            |             Name              |               Start                |   State    |
++-----------------------------------+-------------------------+-------------------------------+------------------------------------+------------+
+|  2026-12-07T21:39:18.051000+00:00 |  s-0064713V84V9A39XM30  |  train-score-20261207T213642Z |  2026-12-07T21:37:43.935000+00:00  |  COMPLETED |
+|  2026-12-07T21:37:43.423000+00:00 |  s-0064714342PVF0ZV4NYQ |  check-nodes-20261207T213642Z |  2026-12-07T21:36:45.119000+00:00  |  COMPLETED |
++-----------------------------------+-------------------------+-------------------------------+------------------------------------+------------+
+### Objets produits dans S3
+2026-12-07 21:39:16  305 Bytes results/metrics/run_id=20261207T213642Z/config_retained.json
+2026-12-07 21:39:16    8.4 KiB results/metrics/run_id=20261207T213642Z/metrics.json
+2026-12-07 21:37:41  448 Bytes results/metrics/run_id=20261207T213642Z/nodes_check.json
+2026-12-07 21:39:16    1.8 KiB results/metrics/run_id=20261207T213642Z/run_manifest.json
+2026-12-07 21:39:05    0 Bytes results/model/run_id=20261207T213642Z/feature_model/metadata/_SUCCESS
+2026-12-07 21:39:04  327 Bytes results/model/run_id=20261207T213642Z/feature_model/metadata/part-00000
+2026-12-07 21:39:06    0 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/0_Imputer_23e1cd40aeca/data/_SUCCESS
+2026-12-07 21:39:05    6.2 KiB results/model/run_id=20261207T213642Z/feature_model/stages/0_Imputer_23e1cd40aeca/data/part-00000-41413b5f-1477-4d1e-8621-d6f257a8225e-c000.snappy.parquet
+2026-12-07 21:39:05    0 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/0_Imputer_23e1cd40aeca/metadata/_SUCCESS
+2026-12-07 21:39:05    1.2 KiB results/model/run_id=20261207T213642Z/feature_model/stages/0_Imputer_23e1cd40aeca/metadata/part-00000
+2026-12-07 21:39:07    0 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/1_StringIndexer_0fff9f79ca8a/data/_SUCCESS
+2026-12-07 21:39:06    2.0 KiB results/model/run_id=20261207T213642Z/feature_model/stages/1_StringIndexer_0fff9f79ca8a/data/part-00000-9975419f-4a3d-41c5-80ff-99facdc47a79-c000.snappy.parquet
+2026-12-07 21:39:06    0 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/1_StringIndexer_0fff9f79ca8a/metadata/_SUCCESS
+2026-12-07 21:39:06  504 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/1_StringIndexer_0fff9f79ca8a/metadata/part-00000
+2026-12-07 21:39:08    0 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/2_OneHotEncoder_67716156c2aa/data/_SUCCESS
+2026-12-07 21:39:07  600 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/2_OneHotEncoder_67716156c2aa/data/part-00000-b376c36e-85f9-4b3b-a284-476a20cd99f5-c000.snappy.parquet
+2026-12-07 21:39:07    0 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/2_OneHotEncoder_67716156c2aa/metadata/_SUCCESS
+2026-12-07 21:39:07  519 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/2_OneHotEncoder_67716156c2aa/metadata/part-00000
+2026-12-07 21:39:08    0 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/3_VectorAssembler_a20aa781ec01/metadata/_SUCCESS
+2026-12-07 21:39:08  909 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/3_VectorAssembler_a20aa781ec01/metadata/part-00000
+2026-12-07 21:39:09    0 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/4_StandardScaler_6ca6a52308de/data/_SUCCESS
+2026-12-07 21:39:08    5.2 KiB results/model/run_id=20261207T213642Z/feature_model/stages/4_StandardScaler_6ca6a52308de/data/part-00000-c4beaea7-e3df-4e6a-934f-26e2a84efbe2-c000.snappy.parquet
+2026-12-07 21:39:08    0 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/4_StandardScaler_6ca6a52308de/metadata/_SUCCESS
+2026-12-07 21:39:08  360 Bytes results/model/run_id=20261207T213642Z/feature_model/stages/4_StandardScaler_6ca6a52308de/metadata/part-00000
+2026-12-07 21:39:10    0 Bytes results/model/run_id=20261207T213642Z/model/data/_SUCCESS
+2026-12-07 21:39:09    5.2 KiB results/model/run_id=20261207T213642Z/model/data/part-00000-8acd40fe-919f-4494-9a9b-318a345ae57f-c000.snappy.parquet
+2026-12-07 21:39:09    0 Bytes results/model/run_id=20261207T213642Z/model/metadata/_SUCCESS
+2026-12-07 21:39:09  665 Bytes results/model/run_id=20261207T213642Z/model/metadata/part-00000
+2026-12-07 21:39:10    0 Bytes results/predictions/run_id=20261207T213642Z/scoring/_SUCCESS
+2026-12-07 21:39:10   70.5 KiB results/predictions/run_id=20261207T213642Z/scoring/part-00000-36194edc-b7b9-4ff4-8c62-7192b1ece50c-c000.snappy.parquet
+2026-12-07 21:39:11    0 Bytes results/predictions/run_id=20261207T213642Z/scoring_csv/_SUCCESS
+2026-12-07 21:39:10  161.7 KiB results/predictions/run_id=20261207T213642Z/scoring_csv/part-00000-601e1a20-b38a-4058-b329-a5c1d2e185ed-c000.csv
+2026-12-07 21:39:12    0 Bytes results/predictions/run_id=20261207T213642Z/test/_SUCCESS
+2026-12-07 21:39:11  578.9 KiB results/predictions/run_id=20261207T213642Z/test/part-00000-8c0e409c-da3c-4ce5-960e-80bf6534eaf6-c000.snappy.parquet

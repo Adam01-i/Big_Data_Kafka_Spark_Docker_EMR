@@ -1,0 +1,15 @@
+[LOTC] run_id=20261207T213642Z famille=lr params={'regParam': 0.01, 'elasticNetParam': 0.5} master=yarn appId=application_1796679172268_0002
+[LOTC] effectifs {'train': 67529, 'validation': 14470, 'test': 14471, 'scoring': 1721} | chronologique=True | chevauchement=0 | problèmes=aucun
+[LOTC] train=67529 positifs=5290 poids_classe_retard=11.7654 dimensions=157
+[LOTC] entraînement terminé en 6.1 s
+[LOTC] VALIDATION seuil=0.64 PR-AUC=0.1300 ROC-AUC=0.7689 précision=0.1505 rappel=0.4151 F1=0.2209
+[LOTC] TEST       seuil=0.64 PR-AUC=0.0631 ROC-AUC=0.5606 précision=0.0556 rappel=0.2774 F1=0.0926
+[LOTC] matrice de confusion (test) : {'tn': 10929, 'fp': 2922, 'fn': 448, 'tp': 172}
+[LOTC] scoring : 1721 commandes, 353 prédites en retard (20.5 %) ; rechargement du modèle : {'checked': True, 'max_abs_probability_diff': 0.0}
+[LOTC] exécuteurs=2 hôtes=['ip-172-31-22-184.eu-north-1.compute.internal', 'ip-172-31-28-29.eu-north-1.compute.internal']
+[LOTC] modèle      -> s3://tp-emr-adam01-2026/results/model/run_id=20261207T213642Z
+[LOTC] métriques   -> s3://tp-emr-adam01-2026/results/metrics/run_id=20261207T213642Z
+[LOTC] prédictions -> s3://tp-emr-adam01-2026/results/predictions/run_id=20261207T213642Z
+[LOTC] reproductibilité vs Lot B : True | écarts {'threshold': 0.0, 'validation': {'pr_auc': -0.0, 'roc_auc': 0.0, 'precision': -0.0, 'recall': -0.0}, 'test': {'pr_auc': 0.0, 'roc_auc': -0.0, 'precision': -0.0, 'recall': 0.0}}
+[LOTC] TERMINÉ OK en 71.4 s
+[NODES] {"spark": "3.5.8-amzn-0", "master": "yarn", "application_id": "application_1796679172268_0001", "executors": 1, "driver": {"host": "ip-172-31-22-184.eu-north-1.compute.internal", "python": "3.11.18"}, "nodes": [{"host": "ip-172-31-28-29.eu-north-1.compute.internal", "numpy": "1.26.4", "pandas": "3.0.5", "pyspark": "3.5.8+amzn.0", "python": "3.11.18", "xgboost": null}]}

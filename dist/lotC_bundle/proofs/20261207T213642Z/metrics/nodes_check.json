@@ -1,0 +1,20 @@
+{
+  "spark": "3.5.8-amzn-0",
+  "master": "yarn",
+  "application_id": "application_1796679172268_0001",
+  "executors": 1,
+  "driver": {
+    "host": "ip-172-31-22-184.eu-north-1.compute.internal",
+    "python": "3.11.18"
+  },
+  "nodes": [
+    {
+      "host": "ip-172-31-28-29.eu-north-1.compute.internal",
+      "numpy": "1.26.4",
+      "pandas": "3.0.5",
+      "pyspark": "3.5.8+amzn.0",
+      "python": "3.11.18",
+      "xgboost": null
+    }
+  ]
+}

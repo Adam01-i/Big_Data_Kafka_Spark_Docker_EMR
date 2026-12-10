@@ -1,0 +1,8 @@
+VALIDATION LOT A - lun. 07 déc 2026 01:40:06 GMT
+
+Evenements valides : 4090
+Evenements historiques : 4000
+Evenements synthetiques : 90
+Doublons : 0
+Evenements rejetes : 10
+Reprise apres interruption : VALIDEE

@@ -1,0 +1,224 @@
+# Plateforme Big Data E-Commerce — Lot A
+# Démarrage (depuis le dossier docker/) :  docker compose up -d --build
+# Réseau : bigdata-net (bridge). Les services se joignent par leur nom : kafka, spark-master, ...
+name: ecommerce-bigdata
+
+x-spark-build: &spark-build
+  context: ..
+  dockerfile: docker/spark/Dockerfile
+  target: spark
+
+x-shared-volumes: &shared-volumes
+  - ../data:/data
+  - ../checkpoints:/checkpoints
+  - ../results:/results
+  - ../ml:/app/ml
+  - ../streaming:/app/streaming
+  - ../producer:/app/producer
+
+services:
+
+  # ------------------------------------------------------------------ Kafka (mode KRaft, 1 broker)
+  kafka:
+    image: apache/kafka:3.9.0
+    container_name: kafka
+    hostname: kafka
+    ports:
+      - "${KAFKA_EXTERNAL_PORT:-29092}:29092"
+    environment:
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:29092,CONTROLLER://:9093
+      # INTERNAL : conteneurs du réseau Docker ; EXTERNAL : clients lancés sur l'hôte (localhost:29092)
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:${KAFKA_EXTERNAL_PORT:-29092}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+    networks: [bigdata-net]
+
+  # Création idempotente du topic partitionné (s'arrête une fois terminé)
+  kafka-init:
+    image: apache/kafka:3.9.0
+    container_name: kafka-init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists \
+          --topic $${KAFKA_TOPIC} --partitions $${KAFKA_PARTITIONS} --replication-factor 1 \
+          --config retention.ms=604800000
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --describe --topic $${KAFKA_TOPIC}
+    environment:
+      KAFKA_TOPIC: ${KAFKA_TOPIC:-orders.events}
+      KAFKA_PARTITIONS: ${KAFKA_PARTITIONS:-6}
+    restart: "no"
+    networks: [bigdata-net]
+
+  # ------------------------------------------------------------------ Spark standalone
+  spark-master:
+    build: *spark-build
+    image: ecommerce-bigdata/spark:3.5.8
+    container_name: spark-master
+    hostname: spark-master
+    command: ["bash", "-c", "exec spark-class org.apache.spark.deploy.master.Master --host spark-master --port 7077 --webui-port 18080"]
+    ports:
+      - "${SPARK_MASTER_UI_PORT:-18080}:18080"
+    volumes: *shared-volumes
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:18080 >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [bigdata-net]
+
+  spark-worker-1:
+    build: *spark-build
+    image: ecommerce-bigdata/spark:3.5.8
+    container_name: spark-worker-1
+    hostname: spark-worker-1
+    command: ["bash", "-c", "exec spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --host spark-worker-1 --cores ${WORKER_CORES:-2} --memory ${WORKER_MEMORY:-2g} --webui-port 18081"]
+    environment:
+      SPARK_PUBLIC_DNS: localhost
+    ports:
+      - "${SPARK_WORKER1_UI_PORT:-18081}:18081"
+    volumes: *shared-volumes
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    networks: [bigdata-net]
+
+  spark-worker-2:
+    build: *spark-build
+    image: ecommerce-bigdata/spark:3.5.8
+    container_name: spark-worker-2
+    hostname: spark-worker-2
+    command: ["bash", "-c", "exec spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --host spark-worker-2 --cores ${WORKER_CORES:-2} --memory ${WORKER_MEMORY:-2g} --webui-port 18082"]
+    environment:
+      SPARK_PUBLIC_DNS: localhost
+    ports:
+      - "${SPARK_WORKER2_UI_PORT:-18082}:18082"
+    volumes: *shared-volumes
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    networks: [bigdata-net]
+
+  # ------------------------------------------------------------------ Jupyter (driver Spark connecté au master)
+  jupyter:
+    build:
+      context: ..
+      dockerfile: docker/spark/Dockerfile
+      target: jupyter
+    image: ecommerce-bigdata/jupyter:3.5.8
+    container_name: jupyter
+    hostname: jupyter
+    command: ["bash", "-c", "exec jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --notebook-dir=/app/notebooks"]
+    environment:
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:-bigdata}
+      SPARK_MASTER_URL: spark://spark-master:7077
+      SPARK_DRIVER_HOST: jupyter
+      SPARK_PUBLIC_DNS: localhost
+      SPARK_UI_PORT: "14040"
+      KAFKA_BOOTSTRAP: kafka:9092
+      KAFKA_TOPIC: ${KAFKA_TOPIC:-orders.events}
+    ports:
+      - "${JUPYTER_PORT:-18888}:8888"
+      - "${JUPYTER_DRIVER_UI_PORT:-14040}:14040"
+    volumes:
+      - ../data:/data
+      - ../checkpoints:/checkpoints
+      - ../results:/results
+      - ../ml:/app/ml
+      - ../notebooks:/app/notebooks
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    networks: [bigdata-net]
+
+  # ------------------------------------------------------------------ Job Spark Structured Streaming
+  # Non démarré par "up -d" (profil) pour laisser les coeurs au notebook ; lancement explicite :
+  #   docker compose up -d streaming
+  streaming:
+    build: *spark-build
+    image: ecommerce-bigdata/spark:3.5.8
+    container_name: streaming
+    hostname: streaming
+    profiles: ["streaming"]
+    command:
+      - spark-submit
+      - --master
+      - spark://spark-master:7077
+      - --deploy-mode
+      - client
+      - --name
+      - orders-streaming
+      - --conf
+      - spark.driver.host=streaming
+      - --conf
+      - spark.ui.port=14041
+      - --conf
+      - spark.cores.max=2
+      - /app/streaming/spark_streaming.py
+      - --bootstrap
+      - kafka:9092
+      - --topic
+      - ${KAFKA_TOPIC:-orders.events}
+      - --output-dir
+      - /data/raw
+      - --checkpoint-dir
+      - /checkpoints
+    environment:
+      SPARK_PUBLIC_DNS: localhost
+    ports:
+      - "${STREAMING_UI_PORT:-14041}:14041"
+    volumes: *shared-volumes
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      spark-master:
+        condition: service_healthy
+    restart: "no"
+    networks: [bigdata-net]
+
+  # ------------------------------------------------------------------ Producteur Python (lancé à la demande)
+  #   docker compose run --rm producer --count 1000 --rate 200
+  producer:
+    build: *spark-build
+    image: ecommerce-bigdata/spark:3.5.8
+    container_name: producer
+    profiles: ["tools"]
+    entrypoint: ["python", "/app/producer/kafka_producer.py"]
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      KAFKA_TOPIC: ${KAFKA_TOPIC:-orders.events}
+      OLIST_DATA_DIR: /data/olist
+    volumes: *shared-volumes
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    networks: [bigdata-net]
+
+networks:
+  bigdata-net:
+    name: bigdata-net
+    driver: bridge
+
+volumes:
+  kafka-data:

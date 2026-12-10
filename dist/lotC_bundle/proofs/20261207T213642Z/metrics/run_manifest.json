@@ -1,0 +1,67 @@
+{
+  "run_id": "20261207T213642Z",
+  "started_utc": "2026-12-07T21:38:03.900131+00:00",
+  "finished_utc": "2026-12-07T21:39:15.303299+00:00",
+  "duration_total_s": 71.4,
+  "timing": {
+    "read_and_checks_s": 19.4,
+    "features_s": 16.5,
+    "fit_s": 6.1,
+    "evaluation_s": 13.7,
+    "scoring_and_save_s": 9.3
+  },
+  "environment": {
+    "spark": "3.5.8-amzn-0",
+    "python": "3.11.18",
+    "master": "yarn",
+    "application_id": "application_1796679172268_0002",
+    "executors": 2,
+    "task_hosts": [
+      "ip-172-31-22-184.eu-north-1.compute.internal",
+      "ip-172-31-28-29.eu-north-1.compute.internal"
+    ],
+    "default_parallelism": 4,
+    "driver_host": "ip-172-31-22-184.eu-north-1.compute.internal"
+  },
+  "data_checks": {
+    "counts": {
+      "train": 67529,
+      "validation": 14470,
+      "test": 14471,
+      "scoring": 1721
+    },
+    "expected_counts": {
+      "train": 67529,
+      "validation": 14470,
+      "test": 14471,
+      "scoring": 1721
+    },
+    "periods": {
+      "train": {
+        "first": "2016-09-15T12:16:38Z",
+        "last": "2018-04-15T20:12:35Z"
+      },
+      "validation": {
+        "first": "2018-04-15T20:17:11Z",
+        "last": "2018-06-21T08:29:29Z"
+      },
+      "test": {
+        "first": "2018-06-21T08:41:07Z",
+        "last": "2018-08-29T15:00:37Z"
+      }
+    },
+    "chronological": true,
+    "order_id_in_several_datasets": 0,
+    "scoring_rows_with_label": 0,
+    "problems": []
+  },
+  "model_reload_check": {
+    "checked": true,
+    "max_abs_probability_diff": 0.0
+  },
+  "outputs": {
+    "model": "s3://tp-emr-adam01-2026/results/model/run_id=20261207T213642Z",
+    "metrics": "s3://tp-emr-adam01-2026/results/metrics/run_id=20261207T213642Z",
+    "predictions": "s3://tp-emr-adam01-2026/results/predictions/run_id=20261207T213642Z"
+  }
+}

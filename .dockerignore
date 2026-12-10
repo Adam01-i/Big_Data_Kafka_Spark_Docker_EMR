@@ -1,0 +1,6 @@
+data
+checkpoints
+results
+notebooks
+.git
+**/__pycache__

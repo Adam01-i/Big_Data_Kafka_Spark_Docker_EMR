@@ -1,0 +1,18 @@
+[
+  {"Type": "Spark", "Name": "check-nodes-20261207T213642Z", "ActionOnFailure": "CONTINUE",
+   "Args": ["--deploy-mode", "cluster",
+            "s3://tp-emr-adam01-2026/application/check_nodes.py",
+            "--out", "s3://tp-emr-adam01-2026/results/metrics/run_id=20261207T213642Z/nodes_check.json"]},
+  {"Type": "Spark", "Name": "train-score-20261207T213642Z", "ActionOnFailure": "CONTINUE",
+   "Args": ["--deploy-mode", "cluster",
+            "--py-files", "s3://tp-emr-adam01-2026/application/ml.zip",
+            "--conf", "spark.dynamicAllocation.enabled=false",
+            "--num-executors", "2", "--executor-cores", "2",
+            "--executor-memory", "4g", "--driver-memory", "2g",
+            "s3://tp-emr-adam01-2026/application/emr_app.py",
+            "--processed-dir", "s3://tp-emr-adam01-2026/processed",
+            "--results-dir", "s3://tp-emr-adam01-2026/results",
+            "--run-id", "20261207T213642Z",
+            "--family", "lr",
+            "--params", "regParam=0.01,elasticNetParam=0.5"]}
+]

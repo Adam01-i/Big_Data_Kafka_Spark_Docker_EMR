@@ -1,0 +1,14 @@
+{
+  "run_id": "20261207T213642Z",
+  "family": "lr",
+  "params": {
+    "regParam": 0.01,
+    "elasticNetParam": 0.5
+  },
+  "seed": 42,
+  "beta": 1.0,
+  "class_weight_positive": 11.765406427221173,
+  "train_partitions": 4,
+  "shuffle_partitions": 8,
+  "processed_dir": "s3://tp-emr-adam01-2026/processed"
+}

@@ -1,0 +1,188 @@
+{
+  "label_audit": {
+    "orders_total": 99441,
+    "delivered": 96478,
+    "delivered_without_delivery_date": 8,
+    "not_delivered_with_delivery_date": 6,
+    "labelled": 96470,
+    "delayed": 6534,
+    "in_flight_all": 1729,
+    "on_time": 89936,
+    "excluded_from_label": 2971,
+    "delayed_pct": 6.773
+  },
+  "labelled": 96470,
+  "labelled_distinct_order_id": 96470,
+  "delayed": 6534,
+  "on_time": 89936,
+  "scoring": 1721,
+  "splits": {
+    "test": {
+      "n": 14471,
+      "delayed": 620,
+      "rate_pct": 4.28,
+      "first_purchase": "2018-06-21T08:41:07Z",
+      "last_purchase": "2018-08-29T15:00:37Z"
+    },
+    "train": {
+      "n": 67529,
+      "delayed": 5290,
+      "rate_pct": 7.83,
+      "first_purchase": "2016-09-15T12:16:38Z",
+      "last_purchase": "2018-04-15T20:12:35Z"
+    },
+    "validation": {
+      "n": 14470,
+      "delayed": 624,
+      "rate_pct": 4.31,
+      "first_purchase": "2018-04-15T20:17:11Z",
+      "last_purchase": "2018-06-21T08:29:29Z"
+    }
+  },
+  "distance_fallback_levels": {
+    "in_flight/level0": 1710,
+    "in_flight/level1": 11,
+    "labelled/level1": 475,
+    "labelled/level2": 2,
+    "labelled/level0": 95993
+  },
+  "rules": {
+    "train_end": 0.7,
+    "val_end": 0.85
+  },
+  "problems": [],
+  "schema": [
+    {
+      "name": "order_id",
+      "type": "string"
+    },
+    {
+      "name": "purchase_timestamp",
+      "type": "string"
+    },
+    {
+      "name": "source",
+      "type": "string"
+    },
+    {
+      "name": "population",
+      "type": "string"
+    },
+    {
+      "name": "split",
+      "type": "string"
+    },
+    {
+      "name": "distance_fallback_level",
+      "type": "int"
+    },
+    {
+      "name": "is_delayed",
+      "type": "int"
+    },
+    {
+      "name": "n_items",
+      "type": "int"
+    },
+    {
+      "name": "n_products",
+      "type": "int"
+    },
+    {
+      "name": "n_sellers",
+      "type": "int"
+    },
+    {
+      "name": "total_price",
+      "type": "double"
+    },
+    {
+      "name": "total_freight",
+      "type": "double"
+    },
+    {
+      "name": "freight_to_price",
+      "type": "double"
+    },
+    {
+      "name": "total_weight_g",
+      "type": "double"
+    },
+    {
+      "name": "total_volume_cm3",
+      "type": "double"
+    },
+    {
+      "name": "n_payment_methods",
+      "type": "int"
+    },
+    {
+      "name": "total_payment_value",
+      "type": "double"
+    },
+    {
+      "name": "max_installments",
+      "type": "int"
+    },
+    {
+      "name": "purchase_hour",
+      "type": "int"
+    },
+    {
+      "name": "purchase_dow",
+      "type": "int"
+    },
+    {
+      "name": "purchase_month",
+      "type": "int"
+    },
+    {
+      "name": "approval_delay_hours",
+      "type": "double"
+    },
+    {
+      "name": "promised_days",
+      "type": "double"
+    },
+    {
+      "name": "shipping_limit_lead_days",
+      "type": "double"
+    },
+    {
+      "name": "distance_km",
+      "type": "double"
+    },
+    {
+      "name": "has_missing_dimensions",
+      "type": "int"
+    },
+    {
+      "name": "same_state_as_main_seller",
+      "type": "int"
+    },
+    {
+      "name": "is_approved_missing",
+      "type": "int"
+    },
+    {
+      "name": "distance_is_imputed",
+      "type": "int"
+    },
+    {
+      "name": "customer_state",
+      "type": "string"
+    },
+    {
+      "name": "main_seller_state",
+      "type": "string"
+    },
+    {
+      "name": "main_category",
+      "type": "string"
+    },
+    {
+      "name": "payment_type_main",
+      "type": "string"
+    }
+  ]
+}
